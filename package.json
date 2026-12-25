@@ -1,0 +1,24 @@
+{
+  "name": "zag4",
+  "version": "1.0.0",
+  "description": "ZAG4 — Zone Address Global (Base 31, 5-4) JavaScript library",
+  "type": "module",
+  "main": "src/zag4.js",
+  "exports": {
+    ".": "./src/zag4.js"
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/zag4.js && npm test"
+  },
+  "keywords": ["zag4", "geocoding", "coordinates", "what3words-alternative"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zag4me/zag4-js"
+  },
+  "homepage": "https://zag4.me",
+  "bugs": "https://github.com/zag4me/zag4-js/issues",
+  "license": "MIT",
+  "author": "ZAG4"
+}
