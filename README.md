@@ -20,7 +20,7 @@ const point = decode("AQR94-VNF7");
 const url = formatLink("AQR94-VNF7"); // "https://zag4.me/AQR94-VNF7"
 ```
 
-The official reference is Brasília Zero Milestone: `@-15.7937902,-47.8827296,878m` is quantized to `-15.7938, -47.8827`, producing `AQR94-VNF7`. Altitude and additional digits are ignored.
+The official reference position is `-15.7938, -47.8827`, producing `AQR94-VNF7`.
 
 ## API
 
