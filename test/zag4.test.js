@@ -3,17 +3,17 @@ import assert from "node:assert/strict";
 import { decode, encode, formatLink, normalize } from "../src/zag4.js";
 
 test("preserva o vetor oficial", () => {
-  assert.equal(encode(-7.8532, -35.2602), "BNKY7-2KFN");
-  assert.deepEqual(decode("BNKY7-2KFN"), {
-    lat: -7.8532,
-    lon: -35.2602,
-    formatted: "BNKY7-2KFN"
+  assert.equal(encode(-15.7938, -47.8827), "AQR94-VNF7");
+  assert.deepEqual(decode("AQR94-VNF7"), {
+    lat: -15.7938,
+    lon: -47.8827,
+    formatted: "AQR94-VNF7"
   });
 });
 
-test("normaliza código formatado e minúsculo", () => {
-  assert.equal(normalize(" bnky7 - 2kfn "), "BNKY72KFN");
-  assert.equal(decode("bnky7-2kfn").formatted, "BNKY7-2KFN");
+test("normaliza cÃ³digo formatado e minÃºsculo", () => {
+  assert.equal(normalize(" aqr94 - vnf7 "), "AQR94VNF7");
+  assert.equal(decode("aQr94-vnf7").formatted, "AQR94-VNF7");
 });
 
 test("arredonda para quatro casas e aceita limites", () => {
@@ -28,7 +28,7 @@ test("arredonda para quatro casas e aceita limites", () => {
   });
 });
 
-test("rejeita entradas inválidas", () => {
+test("rejeita entradas invÃ¡lidas", () => {
   for (const [lat, lon] of [[NaN, 0], [Infinity, 0], [0, -181], [91, 0]]) {
     assert.throws(() => encode(lat, lon));
   }
@@ -37,6 +37,7 @@ test("rejeita entradas inválidas", () => {
   assert.throws(() => decode("curto"));
 });
 
-test("gera link curto canônico", () => {
-  assert.equal(formatLink("bnky7-2kfn"), "https://zag4.me/BNKY7-2KFN");
+test("gera link curto canÃ´nico", () => {
+  assert.equal(formatLink("aQr94-vnf7"), "https://zag4.me/AQR94-VNF7");
 });
+
