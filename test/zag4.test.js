@@ -16,6 +16,11 @@ test("normaliza cÃ³digo formatado e minÃºsculo", () => {
   assert.equal(decode("aQr94-vnf7").formatted, "AQR94-VNF7");
 });
 
+test("ignora dígitos além de quatro casas decimais", () => {
+  assert.equal(encode(-15.7937902, -47.8827296), "AQR94-VNF7");
+  assert.equal(encode(-15.7938, -47.8827), "AQR94-VNF7");
+});
+
 test("arredonda para quatro casas e aceita limites", () => {
   assert.deepEqual(decode(encode(-90, 180)), {
     lat: -90, lon: 180, formatted: encode(-90, 180)
