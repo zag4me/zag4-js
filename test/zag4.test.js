@@ -33,7 +33,7 @@ test("rejeita entradas invÃ¡lidas", () => {
     assert.throws(() => encode(lat, lon));
   }
   assert.throws(() => normalize(null), TypeError);
-  assert.throws(() => decode("BNKY7-2KFO"));
+  assert.throws(() => decode("AQR94-2KFO"));
   assert.throws(() => decode("curto"));
 });
 
